@@ -123,7 +123,7 @@ fun MatchesScreen(
                     start = 24.dp,
                     end = 24.dp,
                     top = 4.dp,
-                    bottom = 112.dp
+                    bottom = 132.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {

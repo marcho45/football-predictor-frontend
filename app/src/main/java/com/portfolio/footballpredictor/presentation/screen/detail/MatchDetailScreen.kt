@@ -39,7 +39,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,6 +50,9 @@ import com.portfolio.footballpredictor.R
 import com.portfolio.footballpredictor.domain.model.FakeMatchData
 import com.portfolio.footballpredictor.domain.model.Match
 import com.portfolio.footballpredictor.domain.model.MatchPredictionInfo
+import com.portfolio.footballpredictor.domain.model.MatchResult
+import com.portfolio.footballpredictor.domain.model.MatchVenue
+import com.portfolio.footballpredictor.domain.model.RecentMatchItem
 import com.portfolio.footballpredictor.presentation.components.BottomNavBar
 import com.portfolio.footballpredictor.presentation.components.BottomNavTab
 import com.portfolio.footballpredictor.presentation.components.GlassCard
@@ -59,12 +64,17 @@ import com.portfolio.footballpredictor.presentation.theme.AttackValueText
 import com.portfolio.footballpredictor.presentation.theme.BackButtonSurface
 import com.portfolio.footballpredictor.presentation.theme.DefenseValueText
 import com.portfolio.footballpredictor.presentation.theme.FootballPredictorTheme
+import com.portfolio.footballpredictor.presentation.theme.FormAvatarBg
+import com.portfolio.footballpredictor.presentation.theme.FormCardDivider
+import com.portfolio.footballpredictor.presentation.theme.FormOpponentText
+import com.portfolio.footballpredictor.presentation.theme.FormWinGreen
 import com.portfolio.footballpredictor.presentation.theme.GlassBorderStrong
 import com.portfolio.footballpredictor.presentation.theme.GlassPillSurface
 import com.portfolio.footballpredictor.presentation.theme.MatchCardBorder
 import com.portfolio.footballpredictor.presentation.theme.NavyGradientBackground
 import com.portfolio.footballpredictor.presentation.theme.ProbAwayBar
 import com.portfolio.footballpredictor.presentation.theme.ProbAwayText
+import com.portfolio.footballpredictor.presentation.theme.ProbDrawBar
 import com.portfolio.footballpredictor.presentation.theme.ProbHomeBar
 import com.portfolio.footballpredictor.presentation.theme.ProbHomeText
 import com.portfolio.footballpredictor.presentation.theme.SegmentedContainerSurface
@@ -141,7 +151,7 @@ fun MatchDetailScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
-                        .padding(start = 24.dp, end = 24.dp, bottom = 112.dp),
+                        .padding(start = 24.dp, end = 24.dp, bottom = 132.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     MatchIdentityHeader(match = match)
@@ -158,7 +168,14 @@ fun MatchDetailScreen(
                             MostLikelyScoreCard(prediction = match.prediction)
                         }
                         DetailTab.FORM -> {
-                            FormPlaceholderCard()
+                            TeamLastFiveCard(
+                                teamName = match.home.name,
+                                recentMatches = match.homeLast5
+                            )
+                            TeamLastFiveCard(
+                                teamName = match.away.name,
+                                recentMatches = match.awayLast5
+                            )
                         }
                     }
                 }
@@ -585,29 +602,158 @@ private fun MostLikelyScoreCard(prediction: MatchPredictionInfo) {
 }
 
 @Composable
-private fun FormPlaceholderCard() {
+private fun TeamLastFiveCard(
+    teamName: String,
+    recentMatches: List<RecentMatchItem>
+) {
     GlassCard(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(24.dp)
+        contentPadding = PaddingValues(17.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.last_five_title_format, teamName),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    recentMatches.forEach { item ->
+                        ResultCircleBadge(
+                            result = item.result,
+                            diameter = 24.dp,
+                            isSummary = true
+                        )
+                    }
+                }
+            }
+
+            HorizontalDivider(thickness = 1.dp, color = FormCardDivider)
+
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                recentMatches.forEach { item ->
+                    RecentMatchRow(item = item)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecentMatchRow(item: RecentMatchItem) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(FormAvatarBg)
+                    .border(width = 1.dp, color = GlassBorderStrong, shape = CircleShape)
+                    .padding(4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                TeamBadge(
+                    shortName = item.opponentShort,
+                    size = TeamBadgeSize.ExtraSmall
+                )
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
             Text(
-                text = stringResource(R.string.form_placeholder_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = TextPrimary
-            )
-            Text(
-                text = stringResource(R.string.form_placeholder_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Normal,
-                color = TextSecondary,
-                textAlign = TextAlign.Center
+                text = item.opponentName,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium,
+                color = FormOpponentText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.last_five_score_format, item.goalsFor, item.goalsAgainst),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.width(38.dp)
+            )
+
+            Text(
+                text = stringResource(
+                    if (item.venue == MatchVenue.HOME) R.string.venue_home else R.string.venue_away
+                ),
+                style = MaterialTheme.typography.labelMedium,
+                color = TextSecondary,
+                textAlign = TextAlign.End,
+                modifier = Modifier.width(42.dp)
+            )
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            ResultCircleBadge(
+                result = item.result,
+                diameter = 20.dp,
+                isSummary = false
+            )
+        }
+    }
+}
+
+@Composable
+private fun ResultCircleBadge(
+    result: MatchResult,
+    diameter: Dp,
+    isSummary: Boolean
+) {
+    val bgColor = when (result) {
+        MatchResult.W -> FormWinGreen
+        MatchResult.D -> ProbDrawBar
+        MatchResult.L -> ProbHomeBar
+    }
+    val labelRes = when (result) {
+        MatchResult.W -> R.string.result_win
+        MatchResult.D -> R.string.result_draw
+        MatchResult.L -> R.string.result_loss
+    }
+
+    Box(
+        modifier = Modifier
+            .size(diameter)
+            .clip(CircleShape)
+            .background(bgColor),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = stringResource(labelRes),
+            style = if (isSummary) {
+                MaterialTheme.typography.labelMedium
+            } else {
+                MaterialTheme.typography.labelSmall
+            },
+            fontWeight = if (isSummary) FontWeight.ExtraBold else FontWeight.Bold,
+            color = TextPrimary
+        )
     }
 }
 
@@ -619,6 +765,23 @@ private fun MatchDetailScreenPreview() {
             uiState = MatchDetailUiState(
                 match = FakeMatchData.matches.first(),
                 selectedTab = DetailTab.PREDICTION
+            ),
+            onBackClick = {},
+            onSelectTab = {},
+            onNavigateToMatches = {},
+            onNavigateToTable = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF050811)
+@Composable
+private fun MatchDetailFormTabPreview() {
+    FootballPredictorTheme {
+        MatchDetailScreen(
+            uiState = MatchDetailUiState(
+                match = FakeMatchData.matches.first(),
+                selectedTab = DetailTab.FORM
             ),
             onBackClick = {},
             onSelectTab = {},

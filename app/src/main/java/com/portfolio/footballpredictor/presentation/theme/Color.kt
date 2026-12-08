@@ -62,7 +62,30 @@ val TextMuted = Color(0xFF9CA3AF)
 val TextChipInactive = Color(0xFFD1D5DB)
 val TextSubtitleLight = Color(0xFFE5E7EB)
 
-/** Mengembalikan warna aksen monogram klub untuk TeamBadge sementara sebelum aset logo dipakai. */
+// Token tab Form (diekstrak dari frame Figma 36:1424)
+val FormWinGreen = Color(0xFF16A34A)
+val FormOpponentText = Color(0xFFE2E8F0)
+val FormCardDivider = Color(0x0FFFFFFF) // rgba(255, 255, 255, 0.06)
+val FormAvatarBg = Color(0x0DFFFFFF) // rgba(255, 255, 255, 0.05)
+
+// Token layar Table Standings (diekstrak dari frame Figma 39:1706)
+val TableChipActiveBlue = Color(0xFF05308F)
+val TableChipActiveBorder = Color(0x3360A5FA) // rgba(96, 165, 250, 0.20)
+val TableGlassSurface = Color(0x0FFFFFFF) // rgba(255, 255, 255, 0.06)
+val TableHeaderSurface = Color(0x05FFFFFF) // rgba(255, 255, 255, 0.02)
+val TableLegendSurface = Color(0x0AFFFFFF) // rgba(255, 255, 255, 0.04)
+val TableTextSecondary = Color(0xFF9AA0AA)
+val GdPositiveGreen = Color(0xFF34D399)
+val GdNegativeRed = Color(0xFFE5484D)
+val ZoneUclAccent = Color(0xFF3B82F6)
+val ZoneUclBgStart = Color(0x402563EB)
+val ZoneUelAccent = Color(0xFFF97316)
+val ZoneUelPosText = Color(0xFFFBBF24)
+val ZoneUelBgStart = Color(0x33F97316)
+val ZoneRelAccent = Color(0xFFEF4444)
+val ZoneRelBgStart = Color(0x33DC2626)
+
+/** Mengembalikan warna aksen monogram klub sebagai fallback TeamBadge. */
 fun teamAccentColor(shortName: String): Color = when (shortName.uppercase()) {
     "ARS" -> Color(0xFFEF0107)
     "CHE" -> Color(0xFF034694)

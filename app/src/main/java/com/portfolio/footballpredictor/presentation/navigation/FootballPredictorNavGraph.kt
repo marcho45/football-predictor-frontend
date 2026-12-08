@@ -9,7 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.portfolio.footballpredictor.presentation.screen.detail.MatchDetailRoute
 import com.portfolio.footballpredictor.presentation.screen.matches.MatchesRoute
-import com.portfolio.footballpredictor.presentation.screen.table.TablePlaceholderScreen
+import com.portfolio.footballpredictor.presentation.screen.table.TableRoute
 
 /**
  * Definisi rute navigasi aplikasi Football Predictor.
@@ -69,7 +69,7 @@ fun FootballPredictorNavGraph(
         }
 
         composable(route = Routes.TABLE) {
-            TablePlaceholderScreen(
+            TableRoute(
                 onNavigateToMatches = {
                     navController.popBackStack(route = Routes.MATCHES, inclusive = false)
                 }
