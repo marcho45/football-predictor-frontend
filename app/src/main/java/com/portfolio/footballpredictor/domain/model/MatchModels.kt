@@ -33,6 +33,14 @@ data class TeamInfo(
     val shortName: String
 )
 
+/** Statistik performa tim yang selaras dengan kontrak backend untuk input predictor. */
+data class TeamMatchStats(
+    val teamId: String,
+    val avgGoalsScored: Double,
+    val avgGoalsConceded: Double,
+    val winStreak: Int
+)
+
 /** Skor akhir pertandingan untuk laga yang sudah selesai. */
 data class MatchScore(
     val home: Int,
@@ -60,7 +68,7 @@ data class MatchPredictionInfo(
     val defenseStrength: Int
 )
 
-/** Model domain satu pertandingan beserta data prediksi dan performa lima laga terakhir. */
+/** Model domain satu pertandingan beserta statistik tim, prediksi, dan performa lima laga terakhir. */
 data class Match(
     val id: Int,
     val matchweek: Int,
@@ -71,6 +79,8 @@ data class Match(
     val home: TeamInfo,
     val away: TeamInfo,
     val score: MatchScore? = null,
+    val homeStats: TeamMatchStats,
+    val awayStats: TeamMatchStats,
     val prediction: MatchPredictionInfo,
     val homeLast5: List<RecentMatchItem> = emptyList(),
     val awayLast5: List<RecentMatchItem> = emptyList(),

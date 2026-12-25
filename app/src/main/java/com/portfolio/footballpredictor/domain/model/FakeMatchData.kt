@@ -1,6 +1,6 @@
 package com.portfolio.footballpredictor.domain.model
 
-/** Data statis lokal untuk Tahap 1 UI sebelum koneksi Retrofit dan TFLite. */
+/** Data statis lokal untuk Tahap 1 & baseline predictor sebelum koneksi Retrofit dan TFLite. */
 object FakeMatchData {
 
     const val DEFAULT_SELECTED_DATE_ISO = "2026-11-07"
@@ -15,6 +15,16 @@ object FakeMatchData {
         DayItem(dayLabel = "Sun", dateNumber = "8", isoDate = "2026-11-08", hasMatches = false)
     )
 
+    private val previewFallbackPrediction = MatchPredictionInfo(
+        homeWinPct = 52,
+        drawPct = 26,
+        awayWinPct = 22,
+        mostLikelyScore = "2 - 1",
+        alternativeScores = listOf("1 - 1", "2 - 0"),
+        attackStrength = 82,
+        defenseStrength = 78
+    )
+
     val matches: List<Match> = listOf(
         Match(
             id = 1,
@@ -26,15 +36,9 @@ object FakeMatchData {
             home = TeamInfo(id = 1, name = "Arsenal", shortName = "ARS"),
             away = TeamInfo(id = 2, name = "Chelsea", shortName = "CHE"),
             score = null,
-            prediction = MatchPredictionInfo(
-                homeWinPct = 52,
-                drawPct = 26,
-                awayWinPct = 22,
-                mostLikelyScore = "2 - 1",
-                alternativeScores = listOf("1 - 1", "2 - 0"),
-                attackStrength = 82,
-                defenseStrength = 78
-            ),
+            homeStats = TeamMatchStats("ARS", avgGoalsScored = 2.1, avgGoalsConceded = 0.7, winStreak = 3),
+            awayStats = TeamMatchStats("CHE", avgGoalsScored = 1.6, avgGoalsConceded = 1.2, winStreak = 1),
+            prediction = previewFallbackPrediction,
             homeLast5 = listOf(
                 RecentMatchItem("TOT", "Tottenham", 2, 0, MatchVenue.HOME, MatchResult.W),
                 RecentMatchItem("MUN", "Man Utd", 3, 1, MatchVenue.AWAY, MatchResult.W),
@@ -61,15 +65,9 @@ object FakeMatchData {
             home = TeamInfo(id = 3, name = "Liverpool", shortName = "LIV"),
             away = TeamInfo(id = 4, name = "Man City", shortName = "MCI"),
             score = null,
-            prediction = MatchPredictionInfo(
-                homeWinPct = 42,
-                drawPct = 28,
-                awayWinPct = 30,
-                mostLikelyScore = "2 - 1",
-                alternativeScores = listOf("1 - 1", "1 - 2"),
-                attackStrength = 85,
-                defenseStrength = 76
-            ),
+            homeStats = TeamMatchStats("LIV", avgGoalsScored = 1.9, avgGoalsConceded = 1.0, winStreak = 2),
+            awayStats = TeamMatchStats("MCI", avgGoalsScored = 2.0, avgGoalsConceded = 1.1, winStreak = 2),
+            prediction = previewFallbackPrediction,
             homeLast5 = listOf(
                 RecentMatchItem("EVE", "Everton", 2, 0, MatchVenue.HOME, MatchResult.W),
                 RecentMatchItem("BHA", "Brighton", 1, 1, MatchVenue.AWAY, MatchResult.D),
@@ -95,15 +93,9 @@ object FakeMatchData {
             home = TeamInfo(id = 5, name = "Man Utd", shortName = "MUN"),
             away = TeamInfo(id = 6, name = "Tottenham", shortName = "TOT"),
             score = MatchScore(home = 2, away = 1),
-            prediction = MatchPredictionInfo(
-                homeWinPct = 46,
-                drawPct = 27,
-                awayWinPct = 27,
-                mostLikelyScore = "2 - 1",
-                alternativeScores = listOf("1 - 1", "2 - 0"),
-                attackStrength = 74,
-                defenseStrength = 70
-            ),
+            homeStats = TeamMatchStats("MUN", avgGoalsScored = 1.3, avgGoalsConceded = 1.4, winStreak = 0),
+            awayStats = TeamMatchStats("TOT", avgGoalsScored = 1.5, avgGoalsConceded = 1.5, winStreak = 0),
+            prediction = previewFallbackPrediction,
             homeLast5 = listOf(
                 RecentMatchItem("CHE", "Chelsea", 0, 1, MatchVenue.AWAY, MatchResult.L),
                 RecentMatchItem("ARS", "Arsenal", 1, 3, MatchVenue.HOME, MatchResult.L),
@@ -129,15 +121,9 @@ object FakeMatchData {
             home = TeamInfo(id = 7, name = "Newcastle", shortName = "NEW"),
             away = TeamInfo(id = 8, name = "Nottm Forest", shortName = "NFO"),
             score = null,
-            prediction = MatchPredictionInfo(
-                homeWinPct = 54,
-                drawPct = 25,
-                awayWinPct = 21,
-                mostLikelyScore = "2 - 0",
-                alternativeScores = listOf("1 - 0", "2 - 1"),
-                attackStrength = 77,
-                defenseStrength = 75
-            ),
+            homeStats = TeamMatchStats("NEW", avgGoalsScored = 1.7, avgGoalsConceded = 0.9, winStreak = 2),
+            awayStats = TeamMatchStats("NFO", avgGoalsScored = 1.1, avgGoalsConceded = 1.4, winStreak = 0),
+            prediction = previewFallbackPrediction,
             homeLast5 = listOf(
                 RecentMatchItem("ARS", "Arsenal", 1, 0, MatchVenue.HOME, MatchResult.W),
                 RecentMatchItem("CHE", "Chelsea", 2, 1, MatchVenue.AWAY, MatchResult.W),

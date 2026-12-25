@@ -12,6 +12,12 @@
 
 ---
 
+### 2026-12-26 — [A1.1] Header Unification Checkpoint & PoissonMatchPredictor (Milestone A1)
+- Yang diubah: `presentation/components/AppTopHeader.kt`, `presentation/screen/matches/{MatchesScreen.kt, MatchesViewModel.kt}`, `presentation/screen/table/TableScreen.kt`, `presentation/navigation/FootballPredictorNavGraph.kt`, `domain/model/{MatchModels.kt, FakeMatchData.kt}`, `domain/predictor/MatchPredictor.kt`, `data/local/PoissonMatchPredictor.kt`, `presentation/screen/detail/MatchDetailViewModel.kt`, `app/src/test/java/com/portfolio/footballpredictor/data/local/PoissonMatchPredictorTest.kt`. Commit checkpoint Prompt 2 + fix header: `da1aca8`.
+- Ringkasan: Menyamakan header atas lewat `AppTopHeader` dan transisi `fadeIn`/`fadeOut` `150ms` di `NavHost` agar tidak bergeser saat berpindah tab; menambahkan `TeamMatchStats`, interface `MatchPredictor`, dan implementasi `PoissonMatchPredictor` (matriks Poisson `0..5`, largest-remainder 100%, top-3 skor, strength `0..100`) yang terhubung ke `MatchesViewModel` dan `MatchDetailViewModel`, beserta 6 unit test.
+- Gate: assembleDebug ✅ · testDebugUnitTest ✅ (7 tests passed: 6 `PoissonMatchPredictorTest` + 1 `ExampleUnitTest`) · lintDebug ✅ (`BUILD SUCCESSFUL in 1m 20s`, 0 error, 0 warning Kotlin).
+- Catatan/keputusan: Masih tanpa Retrofit, Room, Hilt/Koin, dan TFLite sesuai batasan Milestone A1.
+
 ### 2026-12-09 — [A0.2] Prompt 2: 20 Logo Tim, Tab Form, Layar Table, & Polish Matches
 - Yang diubah: 20 aset PNG (`app/src/main/res/drawable/badge_*.png`), `app/src/main/res/values/strings.xml`, `domain/model/{MatchModels.kt, StandingModels.kt, FakeMatchData.kt, FakeStandingsData.kt}`, `presentation/theme/Color.kt`, `presentation/components/TeamBadge.kt`, `presentation/screen/matches/MatchesScreen.kt`, `presentation/screen/detail/MatchDetailScreen.kt`, `presentation/screen/table/{TableUiState.kt, TableViewModel.kt, TableScreen.kt}`, `presentation/navigation/FootballPredictorNavGraph.kt` (menghapus `TablePlaceholderScreen.kt`). Commit checkpoint Prompt 1: `194b4a7`.
 - Ringkasan: Mengimport 20 logo klub dari Figma (`40x40 px`) ke `TeamBadge` dengan fallback monogram, melengkapi tab `Form` (`homeLast5`/`awayLast5`) di `MatchDetailScreen`, membangun layar `TableScreen` 20 tim lengkap untuk tab `Overall`/`Home`/`Away` beserta zona UCL/UEL/Relegation, serta menambah bottom padding scroll `MatchesScreen` (`132.dp`).

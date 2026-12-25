@@ -1,26 +1,31 @@
 package com.portfolio.footballpredictor.presentation.screen.matches
 
 import androidx.lifecycle.ViewModel
+import com.portfolio.footballpredictor.data.local.PoissonMatchPredictor
 import com.portfolio.footballpredictor.domain.model.FakeMatchData
 import com.portfolio.footballpredictor.domain.model.Match
 import com.portfolio.footballpredictor.domain.model.MatchFilter
 import com.portfolio.footballpredictor.domain.model.MatchStatus
+import com.portfolio.footballpredictor.domain.predictor.MatchPredictor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/**
- * ViewModel untuk mengelola filter pertandingan dan tanggal aktif pada layar Matches.
- */
-class MatchesViewModel : ViewModel() {
+/** ViewModel untuk mengelola filter pertandingan, tanggal aktif, dan prediksi Poisson pada layar Matches. */
+class MatchesViewModel(
+    private val matchPredictor: MatchPredictor
+) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(buildUiState(
-        selectedDateIso = FakeMatchData.DEFAULT_SELECTED_DATE_ISO,
-        selectedFilter = MatchFilter.ALL
-    ))
+    constructor() : this(PoissonMatchPredictor())
 
-    /** State reaktif layar Matches yang diamati oleh Composable. */
+    private val _uiState = MutableStateFlow(
+        buildUiState(
+            selectedDateIso = FakeMatchData.DEFAULT_SELECTED_DATE_ISO,
+            selectedFilter = MatchFilter.ALL
+        )
+    )
+
     val uiState: StateFlow<MatchesUiState> = _uiState.asStateFlow()
 
     /** Mengubah filter status pertandingan (All / Upcoming / Finished). */
@@ -47,7 +52,9 @@ class MatchesViewModel : ViewModel() {
         selectedDateIso: String,
         selectedFilter: MatchFilter
     ): MatchesUiState {
-        val dayMatches = FakeMatchData.getMatchesForDate(selectedDateIso)
+        val dayMatches = FakeMatchData.getMatchesForDate(selectedDateIso).map { match ->
+            match.copy(prediction = matchPredictor.predict(match.homeStats, match.awayStats))
+        }
         val featured = dayMatches.firstOrNull { it.isMatchOfTheDay }
         val filtered = filterMatches(dayMatches, selectedFilter)
         return MatchesUiState(
