@@ -1,5 +1,8 @@
 package com.portfolio.footballpredictor.presentation.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
@@ -35,6 +38,10 @@ fun FootballPredictorNavGraph(
     NavHost(
         navController = navController,
         startDestination = Routes.MATCHES,
+        enterTransition = { fadeIn(animationSpec = tween(150)) },
+        exitTransition = { fadeOut(animationSpec = tween(150)) },
+        popEnterTransition = { fadeIn(animationSpec = tween(150)) },
+        popExitTransition = { fadeOut(animationSpec = tween(150)) },
         modifier = modifier
     ) {
         composable(route = Routes.MATCHES) {

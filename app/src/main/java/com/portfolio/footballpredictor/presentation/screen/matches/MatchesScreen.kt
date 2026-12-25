@@ -13,17 +13,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +41,7 @@ import com.portfolio.footballpredictor.domain.model.FakeMatchData
 import com.portfolio.footballpredictor.domain.model.Match
 import com.portfolio.footballpredictor.domain.model.MatchFilter
 import com.portfolio.footballpredictor.domain.model.MatchStatus
+import com.portfolio.footballpredictor.presentation.components.AppTopHeader
 import com.portfolio.footballpredictor.presentation.components.BottomNavBar
 import com.portfolio.footballpredictor.presentation.components.BottomNavTab
 import com.portfolio.footballpredictor.presentation.components.GlassCard
@@ -66,7 +62,6 @@ import com.portfolio.footballpredictor.presentation.theme.MotdGradientStart
 import com.portfolio.footballpredictor.presentation.theme.MotdPillBorder
 import com.portfolio.footballpredictor.presentation.theme.MotdPillFill
 import com.portfolio.footballpredictor.presentation.theme.NavyGradientBackground
-import com.portfolio.footballpredictor.presentation.theme.NotificationButtonSurface
 import com.portfolio.footballpredictor.presentation.theme.PillFinishedSurface
 import com.portfolio.footballpredictor.presentation.theme.PillNeutralSlate
 import com.portfolio.footballpredictor.presentation.theme.PillRedPrimary
@@ -75,8 +70,6 @@ import com.portfolio.footballpredictor.presentation.theme.TextChipInactive
 import com.portfolio.footballpredictor.presentation.theme.TextMuted
 import com.portfolio.footballpredictor.presentation.theme.TextPrimary
 import com.portfolio.footballpredictor.presentation.theme.TextSubtitleLight
-import com.portfolio.footballpredictor.presentation.theme.UnreadDotRed
-import com.portfolio.footballpredictor.presentation.theme.UnreadDotRing
 
 /**
  * Layar utama Matches dengan ViewModel terhubung ke UI statis lokal.
@@ -111,11 +104,9 @@ fun MatchesScreen(
 ) {
     NavyGradientBackground(modifier = modifier) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
+            modifier = Modifier.fillMaxSize()
         ) {
-            MatchesHeader()
+            AppTopHeader()
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -187,51 +178,6 @@ fun MatchesScreen(
                 .navigationBarsPadding()
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         )
-    }
-}
-
-@Composable
-private fun MatchesHeader() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.headlineMedium,
-            color = TextPrimary
-        )
-
-        // Ikon notifikasi bersifat dekoratif non-aktif pada tahap ini.
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(NotificationButtonSurface)
-                .border(width = 1.dp, color = GlassBorderStrong, shape = CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Notifications,
-                contentDescription = stringResource(R.string.cd_notifications),
-                tint = TextPrimary,
-                modifier = Modifier.size(20.dp)
-            )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = (-10).dp, y = 10.dp)
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(UnreadDotRing)
-                    .padding(1.dp)
-                    .clip(CircleShape)
-                    .background(UnreadDotRed)
-            )
-        }
     }
 }
 
